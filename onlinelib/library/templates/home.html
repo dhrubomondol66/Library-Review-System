@@ -1,0 +1,24 @@
+{% extends 'base.html' %} {% block content %}
+<h2>All Books</h2>
+
+<form method="get" action="">
+  <input type="text" name="search" placeholder="Search by title or author" />
+  <button type="submit">Search</button>
+</form>
+
+<div class="book-list">
+  {% for book in books %}
+  <div class="book-card">
+    {% if book.cover %}
+    <img src="{{ book.cover.url }}" alt="{{ book.title }}" />
+    {% endif %}
+    <h3><a href="{% url 'book_detail' book.id %}">{{ book.title }}</a></h3>
+    <p>By {{ book.author }}</p>
+    <p>Category: {{ book.category }}</p>
+    <p>Average Rating: {{ book.average_rating|floatformat:1 }}</p>
+  </div>
+  {% empty %}
+  <p>No books found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

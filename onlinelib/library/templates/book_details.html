@@ -1,0 +1,42 @@
+{% extends 'base.html' %} {% block content %}
+<div class="book-detail">
+  <h2>{{ book.title }}</h2>
+  <p><strong>Author:</strong> {{ book.author }}</p>
+  <p><strong>Category:</strong> {{ book.category }}</p>
+  {% if book.cover %}
+  <img src="{{ book.cover.url }}" alt="{{ book.title }}" />
+  {% endif %}
+  <p>{{ book.description }}</p>
+
+  <hr />
+  <h3>Reviews</h3>
+  <div class="reviews">
+    {% for review in reviews %}
+    <div class="review">
+      <strong>{{ review.user.username }}</strong> rated {{ review.rating }}/5
+      <p>{{ review.comment }}</p>
+    </div>
+    {% empty %}
+    <p>No reviews yet.</p>
+    {% endfor %}
+  </div>
+
+  {% if user.is_authenticated %}
+  <form method="post" action="{% url 'add_review' book.id %}">
+    {% csrf_token %}
+    <label for="rating">Rating:</label>
+    <select name="rating" required>
+      <option value="5">⭐ 5</option>
+      <option value="4">⭐ 4</option>
+      <option value="3">⭐ 3</option>
+      <option value="2">⭐ 2</option>
+      <option value="1">⭐ 1</option>
+    </select>
+    <textarea name="comment" placeholder="Write your review..."></textarea>
+    <button type="submit">Post Review</button>
+  </form>
+  {% else %}
+  <p><a href="{% url 'login' %}">Login</a> to write a review.</p>
+  {% endif %}
+</div>
+{% endblock %}
